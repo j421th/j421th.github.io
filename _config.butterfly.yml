@@ -1,0 +1,68 @@
+# Butterfly Theme Config
+## Docs: https://butterfly.js.org/
+
+nav:
+  logo:
+  display_title: true
+  fixed: false
+
+menu:
+  首页: / || fas fa-home
+  归档: /archives/ || fas fa-archive
+  标签: /tags/ || fas fa-tags
+  分类: /categories/ || fas fa-folder-open
+  关于: /about/ || fas fa-user
+
+# 首页顶部图（留空用默认渐变）
+index_img:
+default_top_img: false
+
+# 文章封面（无封面时显示默认图）
+cover:
+  index_enable: true
+  aside_enable: true
+  archives_enable: true
+  position: both
+  default_cover:
+    - https://bu.dusays.com/2022/12/14/639976387195d.jpg
+    - https://bu.dusays.com/2023/02/12/63e86ff66e54d.jpg
+
+avatar:
+  img: https://github.com/j421th.png
+  effect: false
+
+index_post_content:
+  method: 3
+  length: 500
+
+toc:
+  post: true
+  page: false
+  open_new_page: true
+  number: true
+  expand: false
+
+# 右下角设置
+rightside:
+  item_order:
+    enable: true
+
+darkmode:
+  enable: true
+  button: true
+  autoChangeMode: false
+
+footer:
+  owner:
+    enable: true
+    since: 2026
+  copyright:
+    enable: true
+    license: CC BY-NC-SA 4.0
+
+# 代码高亮
+highlight:
+  theme: pale-night
+  copy:
+    enable: true
+    theme: mac-dark
