@@ -1,0 +1,216 @@
+/* ============================================================
+   专栏风 · Editorial override for Butterfly
+   单栏窄版心 / 淡蓝白纸底 / 细线分隔 / 排版优先
+   ============================================================ */
+
+:root {
+  --zk-bg: #f3f6fb;      /* 纸底：淡蓝白 */
+  --zk-sheet: #ffffff;   /* 纸面 */
+  --zk-ink: #243041;     /* 墨色：标题 */
+  --zk-copy: #3a4458;    /* 正文 */
+  --zk-muted: #8b95a7;   /* 弱化文字 */
+  --zk-line: #e3e9f2;    /* 细线 */
+  --zk-accent: #315de1;  /* 蓝紫强调 */
+  --zk-accent-soft: #eef3ff;
+}
+
+/* ---------- 全局 ---------- */
+body {
+  background: var(--zk-bg) !important;
+  color: var(--zk-copy);
+  font-family: "MiSans", "HarmonyOS Sans SC", "Alibaba PuHuiTi 3.0", "Alibaba PuHuiTi",
+               "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif !important;
+}
+
+a { color: var(--zk-accent); }
+
+/* ---------- 单栏窄版心：隐藏侧栏 ---------- */
+#aside-content { display: none !important; }
+
+.layout {
+  max-width: 800px !important;
+  width: auto !important;
+}
+#content-inner {
+  display: block !important;
+}
+
+/* ---------- 顶部导航：素净化 ---------- */
+#page-header.full_page { height: 26vh !important; }
+#page-header #site-info .site-title { font-size: 1.6rem !important; }
+#page-header.full_page::before { opacity: .5; }
+#nav .menus_item a { color: var(--zk-copy) !important; }
+#nav { background: rgba(243, 246, 251, .85) !important; backdrop-filter: blur(12px); }
+#nav.not_top_img { background: transparent !important; }
+#name-posttain #name, #nav #name { color: var(--zk-ink) !important; }
+
+/* ---------- 文章页头：拍平成纸面 ---------- */
+#page-header.post-bg {
+  background: var(--zk-bg) !important;
+  background-image: none !important;
+  height: auto !important;
+  padding: 130px 0 30px !important;
+}
+#page-header.post-bg::before { background: transparent !important; }
+#page-header.post-bg #post-info {
+  position: static !important;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 20px !important;
+  text-align: left !important;
+}
+#page-header.post-bg #post-info .post-title {
+  color: var(--zk-ink) !important;
+  font-size: 2rem !important;
+  text-align: left !important;
+}
+#page-header.post-bg #post-meta {
+  color: var(--zk-muted) !important;
+  text-align: left !important;
+  font-size: .85rem !important;
+}
+#page-header.post-bg #post-meta,
+#page-header.post-bg #post-meta * {
+  color: var(--zk-muted) !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+#post-info a { color: var(--zk-muted) !important; }
+/* 锁死进场动画的透明度，防止 meta 行不可见 */
+#page-header.post-bg #post-info,
+#page-header.post-bg #post-info > * {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* ---------- 首页文章列表：报纸感条目 ---------- */
+#recent-posts .recent-post-item {
+  background: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  border-bottom: 1px solid var(--zk-line) !important;
+  padding: 22px 4px !important;
+  margin: 0 !important;
+  display: block !important;
+  height: auto !important;
+}
+#recent-posts .recent-post-item .post_cover { display: none; }
+#recent-posts .recent-post-item .recent-post-info {
+  margin-left: 0 !important;
+  width: 100% !important;
+  padding: 0 !important;
+}
+#recent-posts .recent-post-item .article-title {
+  font-size: 1.32rem !important;
+  font-weight: 700;
+  color: var(--zk-ink) !important;
+  line-height: 1.4;
+}
+#recent-posts .recent-post-item:hover .article-title { color: var(--zk-accent) !important; }
+#recent-posts .recent-post-item .article-meta {
+  color: var(--zk-muted) !important;
+  font-size: .82rem;
+  margin: 6px 0 8px;
+}
+#recent-posts .recent-post-item .content {
+  color: var(--zk-copy);
+  font-size: .95rem;
+  line-height: 1.75;
+  -webkit-line-clamp: 2 !important;
+}
+
+/* ---------- 文章页排版 ---------- */
+#post {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+}
+#article-container {
+  font-size: 16.5px;
+  line-height: 1.9;
+  color: var(--zk-copy);
+  word-break: break-word;
+}
+#article-container p { margin: 1em 0; }
+
+#article-container h1, #article-container h2, #article-container h3,
+#article-container h4 {
+  color: var(--zk-ink);
+  font-weight: 700;
+  line-height: 1.45;
+}
+#article-container h2 {
+  font-size: 1.5em;
+  margin: 2.2em 0 1em;
+  padding-bottom: .4em;
+  border-bottom: 1px solid var(--zk-line);
+}
+#article-container h3 {
+  font-size: 1.22em;
+  margin: 1.8em 0 .9em;
+}
+#article-container h4 { font-size: 1.05em; }
+
+#article-container a:not(.fancybox) {
+  border-bottom: 1px solid rgba(49, 93, 225, .35);
+  text-decoration: none;
+}
+#article-container a:hover { background: var(--zk-accent-soft); }
+
+#article-container blockquote {
+  border-left: 3px solid var(--zk-accent) !important;
+  background: var(--zk-accent-soft) !important;
+  border-radius: 0 8px 8px 0;
+  padding: 14px 18px;
+  margin: 1.4em 0;
+  color: var(--zk-copy);
+}
+#article-container blockquote p { margin: .35em 0; }
+
+#article-container hr {
+  border: 0;
+  border-top: 1px solid var(--zk-line);
+  margin: 2.5em 0;
+}
+
+/* 表格：细线风 */
+#article-container table {
+  border: 1px solid var(--zk-line);
+  border-collapse: collapse;
+}
+#article-container table th,
+#article-container table td {
+  border: 1px solid var(--zk-line);
+  padding: 8px 12px;
+}
+#article-container table th { background: var(--zk-accent-soft); color: var(--zk-ink); }
+
+/* 图片：圆角轻边 */
+#article-container img { border-radius: 8px; }
+
+/* ---------- 文章头信息 ---------- */
+#post-info .post-title { color: var(--zk-ink) !important; }
+#post-info .post-meta { color: var(--zk-muted) !important; }
+
+/* ---------- 分页/按钮 ---------- */
+#pagination .next_info { color: var(--zk-muted); }
+#pagination a, a.pagination-item { color: var(--zk-accent) !important; }
+
+/* ---------- 归档/标签/分类页 ---------- */
+.article-sort-item-title { color: var(--zk-ink) !important; }
+.article-sort-item-time, .article-sort-item-index { color: var(--zk-muted) !important; }
+
+/* ---------- 页脚 ---------- */
+#footer {
+  background: transparent !important;
+  color: var(--zk-muted) !important;
+  border-top: 1px solid var(--zk-line);
+  margin-top: 60px;
+}
+#footer a, #footer div, #footer span { color: var(--zk-muted) !important; }
+#footer::before { background: transparent !important; }
+
+/* ---------- 右下角控件弱化 ---------- */
+#rightside { opacity: .55; }
+#rightside:hover { opacity: 1; }

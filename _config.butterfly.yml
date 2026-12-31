@@ -17,15 +17,22 @@ menu:
 index_img:
 default_top_img: false
 
+# 注入自定义样式（专栏风）
+inject:
+  head:
+    - <link rel="stylesheet" href="/css/custom.css">
+
 # 文章封面（无封面时显示默认图）
 cover:
-  index_enable: true
-  aside_enable: true
-  archives_enable: true
+  index_enable: false
+  aside_enable: false
+  archives_enable: false
   position: both
   default_cover:
-    - https://bu.dusays.com/2022/12/14/639976387195d.jpg
-    - https://bu.dusays.com/2023/02/12/63e86ff66e54d.jpg
+
+# 关闭侧栏（专栏单栏布局）
+aside:
+  enable: false
 
 avatar:
   img: https://github.com/j421th.png
@@ -60,9 +67,12 @@ footer:
     enable: true
     license: CC BY-NC-SA 4.0
 
-# 代码高亮
-highlight:
-  theme: pale-night
-  copy:
-    enable: true
-    theme: mac-dark
+# 代码高亮（Butterfly 5 扁平键）
+highlight_theme: mac-light
+highlight_copy: true
+
+# 关闭不蒜子（第三方依赖不可靠，避免叉号图标）
+busuanzi:
+  site_uv: false
+  site_pv: false
+  page_pv: false
