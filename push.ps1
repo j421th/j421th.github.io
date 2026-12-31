@@ -2,6 +2,13 @@
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
 
+# 同步写作区文章（源头在 ..\posts）到 Hexo
+$srcDir = Join-Path (Split-Path -Parent $PSScriptRoot) "posts"
+if (Test-Path $srcDir) {
+    Copy-Item (Join-Path $srcDir "*.md") (Join-Path $PSScriptRoot "source\_posts\") -Force
+    Write-Host "已从 skill\posts 同步文章到 source\_posts"
+}
+
 git add -A
 $staged = git diff --cached --name-only
 if (-not $staged) {

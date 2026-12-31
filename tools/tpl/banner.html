@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin:0; padding:0; }
+  body { width:1840px; height:520px; background:#0d1b2e; position:relative; overflow:hidden; }
+  .glow1 { position:absolute; left:-180px; top:-220px; width:700px; height:700px; border-radius:50%;
+           background:radial-gradient(circle, rgba(74,214,168,.16) 0%, rgba(74,214,168,0) 70%); }
+  .glow2 { position:absolute; right:-150px; top:-160px; width:640px; height:640px; border-radius:50%;
+           background:radial-gradient(circle, rgba(122,184,245,.15) 0%, rgba(122,184,245,0) 70%); }
+  .glow3 { position:absolute; right:420px; bottom:-320px; width:560px; height:560px; border-radius:50%;
+           background:radial-gradient(circle, rgba(240,165,60,.10) 0%, rgba(240,165,60,0) 70%); }
+  svg { position:absolute; left:0; top:0; }
+</style>
+</head>
+<body>
+  <div class="glow1"></div>
+  <div class="glow2"></div>
+  <div class="glow3"></div>
+  <svg width="1840" height="520"><g id="net"></g></svg>
+
+<script>
+// 深海军蓝标题横幅：节点连线纹理由 seed 确定性生成，每篇文章换个 seed 即可换布局
+// 可用参数：?seed=2026&a1=4ad6a8&a2=7ab8f5&a3=f0a53c&lc=2b4368（颜色不带#）
+const q = new URLSearchParams(location.search);
+const seed = parseInt(q.get('seed')) || 2026;
+const acc = ['#' + (q.get('a1') || '4ad6a8'), '#' + (q.get('a2') || '7ab8f5'), '#' + (q.get('a3') || 'f0a53c')];
+const lineC = '#' + (q.get('lc') || '2b4368');
+const W = 1840, H = 520;
+
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const rnd = mulberry32(seed);
+
+// 标题安静区：中带留白给 Butterfly 居中标题（x 430-1410, y 150-430）
+function inQuiet(x, y){ return x > 430 && x < 1410 && y > 150 && y < 430; }
+
+// 主题节点：避开安静区
+const pts = [];
+let guard = 0;
+while (pts.length < 16 && guard < 800) {
+  guard++;
+  const x = 60 + rnd() * (W - 120), y = 50 + rnd() * (H - 100);
+  if (!inQuiet(x, y)) pts.push([x, y]);
+}
+let lines = '', dots = '';
+pts.forEach((p, i) => {
+  const near = pts.map((q2, j) => [Math.hypot(p[0]-q2[0], p[1]-q2[1]), j])
+    .filter(v => v[1] !== i).sort((a, b) => a[0] - b[0]).slice(0, 2);
+  near.forEach(([d, j]) => {
+    if (j > i && d < 500) lines += `<line x1="${p[0]|0}" y1="${p[1]|0}" x2="${pts[j][0]|0}" y2="${pts[j][1]|0}"/>`;
+  });
+  dots += `<circle cx="${p[0]|0}" cy="${p[1]|0}" r="${(4 + rnd()*4)|0}" fill="${acc[i%3]}"/>`;
+});
+// 灰色微点：全画面铺小星（含安静区边缘，够小不抢标题）
+for (let k = 0; k < 14; k++) {
+  const x = 60 + rnd() * (W - 120), y = 40 + rnd() * (H - 80);
+  dots += `<circle cx="${x|0}" cy="${y|0}" r="${(2 + rnd()*1.5).toFixed(1)}" fill="#3a5a85"/>`;
+}
+document.getElementById('net').innerHTML =
+  `<g stroke="${lineC}" stroke-width="1.5" opacity="0.5">${lines}</g><g opacity="0.55">${dots}</g>`;
+</script>
+</body>
+</html>

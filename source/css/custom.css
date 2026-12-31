@@ -28,3 +28,33 @@
 
 /* 滚动条也圆一点 */
 ::-webkit-scrollbar-thumb { border-radius: 8px; }
+
+/* ============================================================
+   深色底版统一（与信息卡片 01.png 同一色板）
+   基底 #0d1b2e · 面板 #16273f · 轨道 #1c2f4a
+   强调：绿 #4ad6a8 / 蓝 #7ab8f5 #6aa9ec / 橙 #f0a53c / 紫 #c792ea
+   ============================================================ */
+
+/* 代码块跟随卡片底版（浅色模式下也保持深色代码，明暗模式同值） */
+:root,
+[data-theme='dark'] {
+  --hl-color: rgba(232, 238, 247, .78);
+  --hl-bg: #0d1b2e;
+  --hltools-bg: #16273f;
+  --hltools-color: #8fb3d9;
+  --hlnumber-bg: #0d1b2e;
+  --hlnumber-color: rgba(232, 238, 247, .28);
+  --hlscrollbar-bg: #1c2f4a;
+  --hlexpand-bg: linear-gradient(180deg, rgba(13, 27, 46, .6), rgba(13, 27, 46, .9));
+}
+
+/* mermaid 图容器：深色卡片化，和 01.png 一致的观感 */
+#article-container .mermaid-wrap {
+  background: #0d1b2e;
+  border-radius: 16px;
+  padding: 24px 12px;
+  margin: 20px 0;
+}
+#article-container .mermaid-wrap svg {
+  max-width: 100%;
+}

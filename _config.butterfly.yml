@@ -65,9 +65,23 @@ footer:
     enable: false
     license: CC BY-NC-SA 4.0
 
-# 代码高亮
-highlight:
-  theme: pale-night
-  copy:
-    enable: true
-    theme: mac-dark
+# Mermaid 流程图（自托管，不走外网 CDN）
+mermaid:
+  enable: true
+  code_write: true
+  theme:
+    light: default
+    dark: dark
+  open_in_new_tab: true
+  zoom_pan: true
+
+# 自托管 mermaid 库地址
+asset:
+  mermaid: /js/mermaid.min.js
+
+# 代码块（code_blocks 才是合法键；theme=darker 供深色 token 配色）
+code_blocks:
+  theme: darker
+  macStyle: true
+  copy: true
+  language: true

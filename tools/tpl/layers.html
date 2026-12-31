@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { width:1840px; height:1050px; background:#f7faff; font-family:"Microsoft YaHei","PingFang SC",sans-serif; position:relative; }
+  .banner { position:absolute; left:48px; top:44px; width:1744px; height:72px; background:#1f6ceb; border-radius:10px;
+            color:#fff; font-size:32px; font-weight:600; display:flex; align-items:center; justify-content:center; }
+  .side   { position:absolute; left:48px; top:150px; width:170px; height:822px; background:#d7e4fa; border-radius:14px; }
+  .sidep  { position:absolute; left:70px; width:126px; height:64px; background:#7b93e0; border-radius:12px;
+            color:#fff; font-size:24px; font-weight:600; display:flex; align-items:center; justify-content:center; }
+  .band   { position:absolute; left:238px; width:1554px; background:#e3ecfb; border-radius:12px; }
+  .bh     { position:absolute; left:238px; width:1554px; text-align:center; font-size:26px; font-weight:700; color:#2f5fd0; }
+  .wcard  { position:absolute; background:#fff; border:1.5px solid #c9d9f5; border-radius:10px;
+            display:flex; align-items:center; padding:0 28px; }
+  .wl     { font-size:22px; font-weight:700; color:#33506e; white-space:nowrap; }
+  .pills  { display:flex; flex-wrap:wrap; gap:12px; margin-left:24px; }
+  .pill   { background:#7b93e0; color:#fff; font-size:21px; padding:9px 20px; border-radius:22px; white-space:nowrap; }
+  .pill.o { background:#fff; border:2px solid #e8912d; color:#d07613; font-weight:600; }
+  .col    { flex-direction:column; align-items:flex-start; justify-content:center; gap:14px; padding:16px 28px; }
+  .col .pills { margin-left:0; }
+  .note   { position:absolute; left:0; top:1004px; width:1840px; text-align:center; font-size:19px; color:#8aa2c6; }
+</style>
+</head>
+<body>
+  <div class="banner">渗透 Agent 分层架构 · Python 20.8k 行 + 策展知识库 46 万行</div>
+  <div class="side"></div>
+  <div class="sidep" style="top:213px">编排层</div>
+  <div class="sidep" style="top:412px">工具层</div>
+  <div class="sidep" style="top:641px">记忆层</div>
+  <div class="sidep" style="top:865px">围栏层</div>
+
+  <!-- 编排调度 -->
+  <div class="band" style="top:150px; height:190px;"></div>
+  <div class="bh" style="top:166px;">编排调度 ｜ 约 47% · 9.9k 行</div>
+  <div class="wcard" style="left:270px; top:204px; width:1490px; height:112px;">
+    <span class="wl">调度执行</span>
+    <div class="pills"><span class="pill">主循环</span><span class="pill">planner 意图调度</span><span class="pill">orchestrator 编排</span><span class="pill">goals 独立拆解</span><span class="pill">租约 · 限流</span><span class="pill">steer 转向</span></div>
+  </div>
+
+  <!-- 工具层 -->
+  <div class="band" style="top:364px; height:160px;"></div>
+  <div class="bh" style="top:380px;">工具层 ｜ 约 19% · 4.0k 行</div>
+  <div class="wcard" style="left:270px; top:416px; width:1490px; height:92px;">
+    <span class="wl">能力</span>
+    <div class="pills"><span class="pill">扫描</span><span class="pill">HTTP 请求 · 批量探测</span><span class="pill">notes 笔记</span><span class="pill">文件系统</span><span class="pill">flag 提交（每 flag 独立得分点）</span></div>
+  </div>
+
+  <!-- 记忆知识 -->
+  <div class="band" style="top:548px; height:250px;"></div>
+  <div class="bh" style="top:564px;">记忆知识 ｜ 约 17% · 3.5k 行 + 46 万行知识内容</div>
+  <div class="wcard" style="left:270px; top:600px; width:740px; height:132px;">
+    <span class="wl">图黑板 + 经验卡</span>
+    <div class="pills"><span class="pill">debrief 复盘经验卡</span><span class="pill">FTS5 跨题注入</span><span class="pill">carryover 继承</span><span class="pill">anchoring 锚定</span></div>
+  </div>
+  <div class="wcard col" style="left:1034px; top:600px; width:726px; height:132px; border:2px solid #e8912d;">
+    <span class="wl" style="color:#d07613;">任务相关召回（建了没接上）</span>
+    <div class="pills"><span class="pill o">黑板默认仍 20 条静态</span><span class="pill o">图边未参与召回</span><span class="pill o">跨题查询=标题</span></div>
+  </div>
+
+  <!-- 围栏审计 + 网关 -->
+  <div class="band" style="top:822px; height:150px;"></div>
+  <div class="bh" style="top:838px;">围栏审计 + 模型网关 ｜ 约 14% · 2.9k 行</div>
+  <div class="wcard" style="left:270px; top:874px; width:1490px; height:82px;">
+    <span class="wl">兜底</span>
+    <div class="pills"><span class="pill">auditor 响应审计</span><span class="pill">blockers 阻塞降级</span><span class="pill">redline 红线</span><span class="pill">scope 范围</span><span class="pill">LLM 网关 · schema 重试</span></div>
+  </div>
+
+  <div class="note">知识内容：nuclei POC · 默认口令字典 · SQLi 信号决策卡　｜　容器决定下限 · 上下文组装与召回决定上限</div>
+</body>
+</html>

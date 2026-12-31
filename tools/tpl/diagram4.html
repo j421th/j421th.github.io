@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { width:1840px; height:1000px; background:#f7faff; font-family:"Microsoft YaHei","PingFang SC",sans-serif; position:relative; }
+  .banner { position:absolute; left:48px; top:44px; width:1744px; height:72px; background:#1f6ceb; border-radius:10px;
+            color:#fff; font-size:32px; font-weight:600; display:flex; align-items:center; justify-content:center; }
+  .side   { position:absolute; left:48px; top:150px; width:170px; height:754px; background:#d7e4fa; border-radius:14px; }
+  .sidep  { position:absolute; left:70px; width:126px; height:64px; background:#7b93e0; border-radius:12px;
+            color:#fff; font-size:24px; font-weight:600; display:flex; align-items:center; justify-content:center; }
+  .band   { position:absolute; left:238px; width:1554px; background:#e3ecfb; border-radius:12px; }
+  .bh     { position:absolute; left:238px; width:1554px; text-align:center; font-size:26px; font-weight:700; color:#2f5fd0; }
+  .wcard  { position:absolute; background:#fff; border:1.5px solid #c9d9f5; border-radius:10px;
+            display:flex; align-items:center; padding:0 28px; }
+  .wl     { font-size:22px; font-weight:700; color:#33506e; white-space:nowrap; }
+  .pills  { display:flex; flex-wrap:wrap; gap:12px; margin-left:24px; }
+  .pill   { background:#7b93e0; color:#fff; font-size:21px; padding:9px 20px; border-radius:22px; white-space:nowrap; }
+  .pill.o { background:#fff; border:2px solid #e8912d; color:#d07613; font-weight:600; }
+  .lbl    { position:absolute; font-size:18px; font-weight:600; color:#2f5fd0; }
+  .note   { position:absolute; left:0; top:944px; width:1840px; text-align:center; font-size:18px; color:#8aa2c6; }
+  svg     { position:absolute; left:0; top:0; pointer-events:none; }
+</style>
+</head>
+<body>
+  <div class="banner">goals → planner → worker：三角色编排架构</div>
+  <div class="side"></div>
+  <!-- 左侧层级 -->
+  <div class="sidep" style="top:212px">目标层</div>
+  <div class="sidep" style="top:401px">规划层</div>
+  <div class="sidep" style="top:589px">执行层</div>
+  <div class="sidep" style="top:778px">数据层</div>
+
+  <!-- 目标层 -->
+  <div class="band" style="top:150px; height:140px;"></div>
+  <div class="bh" style="top:166px;">目标层 ｜ goals 只读拆解</div>
+  <div class="wcard" style="left:270px; top:204px; width:1490px; height:70px;">
+    <span class="wl">输入</span>
+    <div class="pills"><span class="pill">任务目标</span><span class="pill">终局目标</span><span class="pill">证明方式</span><span class="pill">达成即终止</span></div>
+  </div>
+
+  <!-- 规划层 -->
+  <div class="band" style="top:314px; height:170px;"></div>
+  <div class="bh" style="top:330px;">规划层 ｜ 目标清单 + planner 派意图</div>
+  <div class="wcard" style="left:270px; top:366px; width:740px; height:96px;">
+    <span class="wl">目标清单</span>
+    <div class="pills"><span class="pill">覆盖计数</span><span class="pill">合并去重</span><span class="pill">新发现自动挂载</span></div>
+  </div>
+  <div class="wcard" style="left:1034px; top:366px; width:726px; height:96px;">
+    <span class="wl">planner 派意图</span>
+    <div class="pills"><span class="pill">优先级调度</span><span class="pill">槽位公平</span><span class="pill">依赖顺序</span></div>
+  </div>
+
+  <!-- 执行层 -->
+  <div class="band" style="top:508px; height:190px;"></div>
+  <div class="bh" style="top:524px;">执行层 ｜ worker 子进程 × K</div>
+  <div class="wcard" style="left:270px; top:560px; width:740px; height:112px;">
+    <span class="wl">worker 认领</span>
+    <div class="pills"><span class="pill">独立进程边界</span><span class="pill">进程内无平台凭证</span><span class="pill">工具白名单</span></div>
+  </div>
+  <div class="wcard" style="left:1034px; top:560px; width:726px; height:112px;">
+    <span class="wl">执行隔离</span>
+    <div class="pills"><span class="pill">本地凭证桥</span><span class="pill">一次性令牌</span><span class="pill">范围守卫</span></div>
+  </div>
+
+  <!-- 数据层 -->
+  <div class="band" style="top:722px; height:182px;"></div>
+  <div class="bh" style="top:738px;">数据层 ｜ 单图黑板 + 自恢复</div>
+  <div class="wcard" style="left:270px; top:774px; width:740px; height:112px;">
+    <span class="wl">单图黑板</span>
+    <div class="pills"><span class="pill">发现写回</span><span class="pill">血缘关系</span><span class="pill">负证据档案</span></div>
+  </div>
+  <div class="wcard" style="left:1034px; top:774px; width:726px; height:112px;">
+    <span class="wl" style="color:#d07613;">崩溃自恢复</span>
+    <div class="pills"><span class="pill o">意图租约 TTL + 心跳</span><span class="pill o">到期 CAS 接管</span></div>
+  </div>
+
+  <!-- 层间箭头 -->
+  <span class="lbl" style="left:444px; top:294px;">拆解</span>
+  <span class="lbl" style="left:444px; top:488px;">派意图</span>
+  <span class="lbl" style="left:444px; top:702px;">写回</span>
+
+  <svg width="1840" height="1000">
+    <defs>
+      <marker id="ab" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#1f6ceb"/></marker>
+    </defs>
+    <g stroke="#1f6ceb" stroke-width="3" marker-end="url(#ab)">
+      <line x1="420" y1="292" x2="420" y2="310"/>
+      <line x1="420" y1="486" x2="420" y2="504"/>
+      <line x1="420" y1="700" x2="420" y2="718"/>
+      <path d="M 1792,813 H 1816 V 399 H 1798" fill="none"/>
+    </g>
+  </svg>
+
+  <div class="note">编排是加法：单循环未收敛不上并行；每次改动跑评测记分卡对基线，分数不降才允许合并</div>
+</body>
+</html>

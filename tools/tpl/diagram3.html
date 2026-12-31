@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { width:1840px; height:780px; background:#f7faff; font-family:"Microsoft YaHei","PingFang SC",sans-serif; position:relative; }
+  .banner { position:absolute; left:48px; top:44px; width:1744px; height:72px; background:#1f6ceb; border-radius:10px;
+            color:#fff; font-size:32px; font-weight:600; display:flex; align-items:center; justify-content:center; }
+  .panel  { position:absolute; left:48px; top:150px; width:1744px; height:578px; background:#e3ecfb; border-radius:14px; }
+  .card   { position:absolute; top:250px; width:230px; height:180px; background:#fff; border:1.5px solid #c9d9f5; border-radius:10px;
+            text-align:center; padding-top:34px; }
+  .card .t  { font-size:26px; font-weight:700; color:#2f5fd0; }
+  .card .s  { font-size:18px; color:#7288ad; margin-top:12px; }
+  .pill   { position:absolute; display:flex; align-items:center; justify-content:center; border-radius:29px;
+            font-size:22px; font-weight:600; background:#fff; }
+  .lbl    { position:absolute; font-size:18px; font-weight:600; background:#e3ecfb; padding:2px 8px; border-radius:6px; }
+  .note   { position:absolute; left:0; top:655px; width:1840px; text-align:center; font-size:18px; color:#8aa2c6; }
+  svg     { position:absolute; left:0; top:0; pointer-events:none; }
+</style>
+</head>
+<body>
+  <div class="banner">单循环引擎闭环：常驻 ReAct 主循环</div>
+  <div class="panel"></div>
+
+  <!-- 箭头层（在标签下方） -->
+  <svg width="1840" height="780">
+    <defs>
+      <marker id="ab" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#1f6ceb"/></marker>
+      <marker id="ao" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#e8912d"/></marker>
+      <marker id="ag" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#3fa96f"/></marker>
+    </defs>
+    <!-- 主链路箭头 -->
+    <g stroke="#1f6ceb" stroke-width="3" marker-end="url(#ab)">
+      <line x1="328" y1="340" x2="371" y2="340"/>
+      <line x1="613" y1="340" x2="656" y2="340"/>
+      <line x1="898" y1="340" x2="941" y2="340"/>
+      <line x1="1183" y1="340" x2="1226" y2="340"/>
+      <line x1="1468" y1="340" x2="1511" y2="340"/>
+    </g>
+    <!-- 校验不过 → 重试 → 回模型决策 -->
+    <g stroke="#e8912d" stroke-width="3" fill="none">
+      <line x1="777" y1="436" x2="777" y2="494" marker-end="url(#ao)"/>
+      <path d="M 699,529 H 492 V 442" marker-end="url(#ao)"/>
+    </g>
+    <!-- 成果被接受 → 完成 -->
+    <line x1="1700" y1="436" x2="1700" y2="494" stroke="#3fa96f" stroke-width="3" marker-end="url(#ag)"/>
+    <!-- 循环回边：继续下一轮 -->
+    <path d="M 1540,436 V 600 H 207 V 442" stroke="#1f6ceb" stroke-width="3" fill="none" marker-end="url(#ab)"/>
+  </svg>
+
+  <!-- 六个阶段卡片 -->
+  <div class="card" style="left:92px">   <div class="t">组装上下文</div><div class="s">固定配方注入</div></div>
+  <div class="card" style="left:377px">  <div class="t">模型决策</div><div class="s">只产出语义</div></div>
+  <div class="card" style="left:662px">  <div class="t">结构化校验</div><div class="s">schema 门禁</div></div>
+  <div class="card" style="left:947px">  <div class="t">工具执行</div><div class="s">范围守卫 + 门禁</div></div>
+  <div class="card" style="left:1232px"> <div class="t">状态回写</div><div class="s">单图黑板</div></div>
+  <div class="card" style="left:1517px"> <div class="t">治理判定</div><div class="s">只认外部回执</div></div>
+
+  <!-- 校验不过 → schema 重试（回到模型决策） -->
+  <div class="pill" style="left:699px; top:500px; width:156px; height:58px; border:2px solid #e8912d; color:#d07613;">schema 重试</div>
+  <span class="lbl" style="left:792px; top:458px; color:#d07613;">校验不过</span>
+
+  <!-- 成果被接受 → 任务完成 -->
+  <div class="pill" style="left:1610px; top:500px; width:180px; height:58px; border:2px solid #3fa96f; color:#2e8f57;">任务完成</div>
+  <span class="lbl" style="left:1556px; top:462px; color:#2e8f57;">成果被接受</span>
+
+  <!-- 继续下一轮 标签（压在回边线上方） -->
+  <div class="pill" style="left:825px; top:572px; width:190px; height:56px; border:2px solid #1f6ceb; color:#1f6ceb;">继续 · 下一轮</div>
+
+  <div class="note">进程内不存在平台凭证，提交只走本地凭证桥 + 一次性令牌；崩溃自恢复不在循环内，由意图租约（TTL + 心跳）到期后 CAS 接管</div>
+</body>
+</html>
