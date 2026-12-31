@@ -1,0 +1,30 @@
+/* 柔和版：只调字号与圆角，其余保持 Butterfly 默认 */
+
+/* 桌面端全局基准字号 16 -> 17.5px（Butterfly 大量用 rem，整体等比放大） */
+@media screen and (min-width: 900px) {
+  html { font-size: 17.5px !important; }
+}
+
+/* 文章正文再大一档、行距松一点 */
+#article-container { font-size: 1.08rem; line-height: 2.05; }
+#article-container p { margin: 1.1em 0; }
+
+/* 圆润化：卡片 / 头图 / 代码块 / 图片 / 表格 */
+#recent-posts .recent-post-item,
+#post,
+#page,
+#pagination,
+#footer,
+#article-container img,
+#article-container pre,
+#article-container table,
+#article-container blockquote,
+#article-container .tabs > .tabs-mask + *,
+.hl-labels {
+  border-radius: 16px !important;
+}
+#article-container table img { border-radius: 8px; }
+#article-container table { overflow: hidden; }
+
+/* 滚动条也圆一点 */
+::-webkit-scrollbar-thumb { border-radius: 8px; }

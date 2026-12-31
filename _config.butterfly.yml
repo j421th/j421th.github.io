@@ -17,6 +17,11 @@ menu:
 index_img:
 default_top_img: false
 
+# 注入自定义样式（字号与圆角微调）
+inject:
+  head:
+    - <link rel="stylesheet" href="/css/custom.css">
+
 # 文章封面（无封面时显示默认图）
 cover:
   index_enable: true
