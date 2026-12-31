@@ -62,7 +62,7 @@ footer:
     enable: true
     since: 2026
   copyright:
-    enable: true
+    enable: false
     license: CC BY-NC-SA 4.0
 
 # 代码高亮
